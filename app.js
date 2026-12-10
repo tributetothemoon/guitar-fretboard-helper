@@ -579,7 +579,10 @@ function rebuildAllFretboards(){
       buildFretboard(fbId,fmId,(m)=>{selMidi=m;playGuitar(m);renderNote();updateNoteInfo();
         const k=document.querySelector(`#piano-note .wk[data-midi="${m}"],#piano-note .bk[data-midi="${m}"]`);
         if(k)k.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});});
-      renderNote();
+      const lo=STRINGS[0].open,hi=STRINGS[STRINGS.length-1].open+numFrets;
+      while(selMidi>hi)selMidi-=12;
+      while(selMidi<lo)selMidi+=12;
+      renderNote();updateNoteInfo();
     } else if(p==='chord'){buildFretboard(fbId,fmId,(m)=>{playGuitar(m);});renderChord();}
     else if(p==='scale'){buildFretboard(fbId,fmId,(m)=>{playGuitar(m);});renderScale();}
     else if(p==='prog'){buildFretboard(fbId,fmId,(m)=>{playGuitar(m);});
