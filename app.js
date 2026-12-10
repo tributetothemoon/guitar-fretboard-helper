@@ -98,17 +98,13 @@ function setInstrument(key) {
   if(INITED.scale) renderScale();
   if(INITED.prog&&progActive>=0) renderProgChord(getProgChords()[progActive]);
 }
-const P_START_DEFAULT=n2m('C',2),P_END_DEFAULT=n2m('C',6);
+const MAX_FRETS=22;
 const BK={1:true,3:true,6:true,8:true,10:true};
 const BO={1:.58,3:.6,6:.57,8:.58,10:.6};
 
 function getPianoRange(){
-  // Bass instruments start lower
-  if(curInst==='bass4'||curInst==='bass5')
-    return {start:n2m('B',0),end:n2m('C',4)};
-  if(curInst==='guitar5')
-    return {start:n2m('B',1),end:n2m('C',6)};
-  return {start:P_START_DEFAULT,end:P_END_DEFAULT};
+  const lo=STRINGS[0].open,hi=STRINGS[STRINGS.length-1].open+MAX_FRETS;
+  return {start:lo-lo%12,end:hi+(12-hi%12)%12};
 }
 
 // ══ STATE ══
