@@ -225,7 +225,7 @@ function buildFretboard(fbId,fmId,onCell){
     marks.appendChild(mc);
   }
   [...STRINGS].reverse().forEach(str=>{
-    const si=STRINGS.indexOf(str),thick=1+(si/STRINGS.length)*2.8;
+    const si=STRINGS.indexOf(str),thick=1+((STRINGS.length-1-si)/STRINGS.length)*2.8;
     const row=document.createElement('div');row.className='str-row';
     const nm=document.createElement('div');nm.className='sname';nm.textContent=str.label;row.appendChild(nm);
     const line=document.createElement('div');line.className='str-line';
