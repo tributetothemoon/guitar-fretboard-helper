@@ -100,7 +100,7 @@ function setInstrument(key) {
 }
 const P_START_DEFAULT=n2m('C',2),P_END_DEFAULT=n2m('C',6);
 const BK={1:true,3:true,6:true,8:true,10:true};
-const BO={1:.58,3:1.6,6:3.57,8:4.58,10:5.6};
+const BO={1:.58,3:.6,6:.57,8:.58,10:.6};
 
 function getPianoRange(){
   // Bass instruments start lower
@@ -197,11 +197,11 @@ function buildPiano(id,onKey){
       el.appendChild(k);
     }
   }
+  let whiteIdx=-1;
   for(let m=start;m<=end;m++){
-    const pos=m%12;if(!BK[pos])continue;
+    const pos=m%12;if(!BK[pos]){whiteIdx++;continue;}
     const {name,oct}=m2n(m);
-    const octIdx=Math.floor((m-start)/12);
-    const left=(octIdx*7+BO[pos])*38+7+14;
+    const left=(whiteIdx+BO[pos])*38+7+14;
     const k=document.createElement('div');k.className='bk';k.dataset.midi=m;
     k.style.left=left+'px';
     k.innerHTML=`<span class="kl">${name}${oct}</span>`;
